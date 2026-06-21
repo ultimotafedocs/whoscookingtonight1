@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Who's Cooking Tonight? — EAL Level 2 Revision</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root {
+  --jade: #1A7A5E;
+  --jade-light: #E8F5F0;
+  --jade-mid: #2EA882;
+  --amber: #E8860A;
+  --amber-light: #FEF3E2;
+  --rose: #C94040;
+  --rose-light: #FDEAEA;
+  --ink: #1C1F2E;
+  --ink-60: #6B7280;
+  --ink-30: #C4C8D2;
+  --surface: #F7F8FA;
+  --white: #FFFFFF;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 2px 12px rgba(28,31,46,0.08);
+  --shadow-lg: 0 8px 32px rgba(28,31,46,0.14);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--surface);
+  color: var(--ink);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* HEADER */
+.site-header {
+  background: var(--ink);
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+.header-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 2rem;
+  position: relative;
+  z-index: 2;
+}
+.header-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--jade-mid);
+  margin-bottom: 0.6rem;
+}
+.header-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 400;
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 0.5rem;
+}
+.header-title em {
+  font-style: italic;
+  color: var(--jade-mid);
+}
+.header-sub {
+  font-size: 15px;
+  color: rgba(255,255,255,0.6);
+  max-width: 500px;
+}
+.header-accent {
+  position: absolute;
+  right: -60px;
+  top: -60px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(46,168,130,0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* PROGRESS */
+.progress-section {
+  background: var(--white);
+  border-bottom: 1px solid var(--ink-30);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow);
+}
+.progress-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0.75rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.progress-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--jade);
+  white-space: nowrap;
+  min-width: 90px;
+}
+.progress-track {
+  flex: 1;
+  height: 6px;
+  background: var(--ink-30);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--jade) 0%, var(--jade-mid) 100%);
+  border-radius: 20px;
+  transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
+  width: 0%;
+}
+.progress-score {
+  font-size: 13px;
+  color: var(--ink-60);
+  white-space: nowrap;
+}
+
+/* MAIN */
+.main {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 2rem 2rem 4rem;
+}
+
+/* PART HEADER */
+.part-header {
+  margin-bottom: 1.75rem;
+}
+.part-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--jade-light);
+  color: var(--jade);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 0.75rem;
+}
+.part-icon { font-size: 14px; }
+.part-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 0.4rem;
+}
+.part-desc {
+  font-size: 15px;
+  color: var(--ink-60);
+  max-width: 560px;
+  line-height: 1.7;
+}
+
+/* CARDS */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1px solid var(--ink-30);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+  transition: box-shadow 0.2s;
+}
+.card:hover { box-shadow: var(--shadow); }
+.card-num {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+  margin-bottom: 0.5rem;
+}
+.card-q {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+/* MCQ OPTIONS */
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+@media(max-width: 500px){ .options { grid-template-columns: 1fr; } }
+.opt-btn {
+  background: var(--surface);
+  border: 1.5px solid var(--ink-30);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.9rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s;
+  line-height: 1.4;
+}
+.opt-btn:hover:not(:disabled) {
+  border-color: var(--jade);
+  background: var(--jade-light);
+  color: var(--jade);
+}
+.opt-btn.correct {
+  background: var(--jade-light);
+  border-color: var(--jade);
+  color: var(--jade);
+  font-weight: 600;
+}
+.opt-btn.correct::before { content: '✓ '; }
+.opt-btn.incorrect {
+  background: var(--rose-light);
+  border-color: var(--rose);
+  color: var(--rose);
+}
+.opt-btn.incorrect::before { content: '✗ '; }
+.opt-btn.reveal {
+  background: var(--jade-light);
+  border-color: var(--jade);
+  color: var(--jade);
+  font-weight: 600;
+}
+.opt-btn.reveal::before { content: '✓ '; }
+.opt-btn:disabled { cursor: default; }
+
+/* FEEDBACK */
+.feedback {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  margin-top: 0.75rem;
+  display: none;
+}
+.feedback.show { display: block; }
+.feedback.ok { background: var(--jade-light); color: var(--jade); }
+.feedback.bad { background: var(--rose-light); color: var(--rose); }
+
+/* FILL IN */
+.fill-row { display: flex; gap: 8px; align-items: flex-start; flex-wrap: wrap; }
+.fill-input {
+  flex: 1;
+  min-width: 200px;
+  border: 1.5px solid var(--ink-30);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.85rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--surface);
+  outline: none;
+  transition: border-color 0.15s;
+}
+.fill-input:focus { border-color: var(--jade); background: var(--white); }
+.fill-input.ok { border-color: var(--jade); background: var(--jade-light); color: var(--jade); font-weight: 600; }
+.fill-input.bad { border-color: var(--rose); background: var(--rose-light); color: var(--rose); }
+.fill-input:disabled { cursor: default; }
+.check-btn {
+  background: var(--jade);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 1.1rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+.check-btn:hover:not(:disabled) { background: #155f49; }
+.check-btn:disabled { background: var(--ink-60); cursor: default; }
+.hint-box {
+  font-size: 13px;
+  color: var(--ink-60);
+  background: var(--surface);
+  border-left: 3px solid var(--jade-mid);
+  padding: 0.4rem 0.75rem;
+  margin-top: 0.6rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  display: none;
+}
+.hint-box.show { display: block; }
+
+/* DRAG DROP */
+.word-bank {
+  background: var(--amber-light);
+  border: 1.5px dashed var(--amber);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 1.25rem;
+  min-height: 54px;
+}
+.word-bank-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--amber);
+  width: 100%;
+  margin-bottom: 0.25rem;
+}
+.drag-chip {
+  background: var(--white);
+  border: 1.5px solid var(--amber);
+  border-radius: 20px;
+  padding: 4px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--amber);
+  cursor: grab;
+  user-select: none;
+  transition: all 0.15s;
+}
+.drag-chip:hover { background: var(--amber); color: var(--white); }
+.drag-chip.dragging { opacity: 0.5; transform: scale(0.95); }
+.drag-chip.used { opacity: 0.35; pointer-events: none; }
+.dd-sentence {
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 2.4;
+  margin-bottom: 0.25rem;
+}
+.drop-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 70px;
+  height: 32px;
+  border-bottom: 2.5px solid var(--amber);
+  padding: 0 8px;
+  margin: 0 4px;
+  vertical-align: middle;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--amber);
+  cursor: pointer;
+  transition: all 0.15s;
+  border-radius: 4px 4px 0 0;
+}
+.drop-slot.over { background: var(--amber-light); border-color: var(--amber); }
+.drop-slot.filled { color: var(--ink); border-color: var(--ink-30); background: var(--surface); font-style: italic; }
+.drop-slot.correct-slot { border-color: var(--jade); color: var(--jade); background: var(--jade-light); font-style: normal; }
+.drop-slot.wrong-slot { border-color: var(--rose); color: var(--rose); background: var(--rose-light); }
+.dd-check-btn {
+  display: block;
+  margin-top: 1rem;
+  background: var(--amber);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 1.5rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.dd-check-btn:hover:not(:disabled) { background: #b5680a; }
+.dd-check-btn:disabled { background: var(--ink-60); cursor: default; }
+
+/* MATCH */
+.match-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media(max-width: 520px){ .match-grid { grid-template-columns: 1fr; } }
+.match-col-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+  margin-bottom: 0.4rem;
+  padding-left: 2px;
+}
+.match-item {
+  background: var(--surface);
+  border: 1.5px solid var(--ink-30);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.85rem;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+  line-height: 1.5;
+  color: var(--ink);
+  margin-bottom: 8px;
+  position: relative;
+}
+.match-item:hover:not([data-locked]) {
+  border-color: #7c3aed;
+  background: #f5f3ff;
+  color: #5b21b6;
+}
+.match-item.selected-a {
+  border-color: #7c3aed;
+  background: #f5f3ff;
+  color: #5b21b6;
+  font-weight: 600;
+}
+.match-item.selected-a::after { content: ' ←'; font-size: 12px; }
+.match-item.match-ok {
+  border-color: var(--jade);
+  background: var(--jade-light);
+  color: var(--jade);
+  cursor: default;
+  font-weight: 600;
+}
+.match-item.match-ok::before { content: '✓ '; }
+.match-item.match-bad {
+  border-color: var(--rose);
+  background: var(--rose-light);
+  color: var(--rose);
+  cursor: default;
+}
+.match-item.match-bad::before { content: '✗ '; }
+.match-hint {
+  font-size: 12px;
+  color: var(--ink-60);
+  margin-top: 0.75rem;
+  padding: 0.4rem 0.6rem;
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--ink-30);
+  display: none;
+}
+.match-hint.show { display: block; }
+
+/* NAV */
+.nav-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.75rem;
+}
+.next-btn {
+  background: var(--jade);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 1.75rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.15s;
+  box-shadow: 0 2px 8px rgba(26,122,94,0.3);
+}
+.next-btn:hover { background: #155f49; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(26,122,94,0.35); }
+.next-btn svg { width: 18px; height: 18px; }
+
+/* ANSWER KEY */
+.ak-box {
+  background: var(--surface);
+  border: 1px solid var(--ink-30);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin-top: 1.5rem;
+  font-size: 13px;
+  color: var(--ink-60);
+  line-height: 1.7;
+}
+.ak-box strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--jade);
+  margin-bottom: 0.4rem;
+}
+
+/* RESULTS */
+.results-hero {
+  text-align: center;
+  padding: 2rem 1rem 1.5rem;
+}
+.score-ring {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 1rem;
+  position: relative;
+}
+.score-ring svg { transform: rotate(-90deg); }
+.score-ring-track { fill: none; stroke: var(--ink-30); stroke-width: 10; }
+.score-ring-fill { fill: none; stroke: var(--jade-mid); stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 1.2s cubic-bezier(0.4,0,0.2,1); }
+.score-label-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.score-pct { font-size: 26px; font-weight: 700; color: var(--jade); }
+.score-frac { font-size: 12px; color: var(--ink-60); }
+.result-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 28px;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+.result-msg {
+  font-size: 15px;
+  color: var(--ink-60);
+  max-width: 480px;
+  margin: 0 auto 1.5rem;
+  line-height: 1.7;
+}
+.encourage-banner {
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+.encourage-banner.great { background: var(--jade-light); color: var(--jade); border-left: 4px solid var(--jade); }
+.encourage-banner.good { background: var(--amber-light); color: #8a5500; border-left: 4px solid var(--amber); }
+.encourage-banner.keep-going { background: var(--rose-light); color: var(--rose); border-left: 4px solid var(--rose); }
+
+.breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+.breakdown-card {
+  background: var(--white);
+  border: 1px solid var(--ink-30);
+  border-radius: var(--radius);
+  padding: 1rem;
+  text-align: center;
+}
+.breakdown-icon { font-size: 22px; margin-bottom: 0.3rem; }
+.breakdown-part { font-size: 12px; color: var(--ink-60); margin-bottom: 0.2rem; }
+.breakdown-score { font-size: 20px; font-weight: 700; }
+.breakdown-score.full { color: var(--jade); }
+.breakdown-score.part { color: var(--amber); }
+.breakdown-score.low { color: var(--rose); }
+
+.result-ak { margin-bottom: 1.5rem; }
+.result-ak-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px;
+  color: var(--ink);
+  margin-bottom: 0.75rem;
+}
+.ak-section {
+  background: var(--white);
+  border: 1px solid var(--ink-30);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.ak-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.25rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.ak-header:hover { background: var(--surface); }
+.ak-header-left { display: flex; align-items: center; gap: 10px; }
+.ak-dot { width: 10px; height: 10px; border-radius: 50%; }
+.ak-dot.ok { background: var(--jade); }
+.ak-dot.partial { background: var(--amber); }
+.ak-section-title { font-size: 14px; font-weight: 600; color: var(--ink); }
+.ak-score-badge { font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 20px; }
+.ak-score-badge.ok { background: var(--jade-light); color: var(--jade); }
+.ak-score-badge.partial { background: var(--amber-light); color: var(--amber); }
+.ak-chevron { font-size: 14px; color: var(--ink-60); transition: transform 0.2s; }
+.ak-chevron.open { transform: rotate(180deg); }
+.ak-body { padding: 0 1.25rem 1rem; display: none; }
+.ak-body.open { display: block; }
+.ak-answer { font-size: 14px; color: var(--ink-60); padding: 0.3rem 0; border-bottom: 1px solid var(--ink-30); display: flex; gap: 8px; align-items: baseline; }
+.ak-answer:last-child { border-bottom: none; }
+.ak-answer-num { font-weight: 700; color: var(--jade); min-width: 20px; }
+.ak-answer-text { line-height: 1.5; }
+
+.redo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--jade);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 2rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  box-shadow: 0 2px 8px rgba(26,122,94,0.3);
+  margin: 0 auto;
+}
+.redo-btn:hover { background: #155f49; transform: translateY(-1px); }
+
+/* ANIMATIONS */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+.fade-in { animation: fadeIn 0.35s ease both; }
+@keyframes popIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.pop-in { animation: popIn 0.25s cubic-bezier(0.34,1.56,0.64,1) both; }
+
+.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <p class="header-eyebrow">EAL Level 2 — Speaking, Listening &amp; Vocabulary</p>
+    <h1 class="header-title">Who's Cooking <em>Tonight?</em></h1>
+    <p class="header-sub">Revision activity based on family roles and Australian everyday expressions</p>
+  </div>
+  <div class="header-accent"></div>
+</header>
+
+<nav class="progress-section">
+  <div class="progress-inner">
+    <span class="progress-text" id="progressText">Part 1 of 4</span>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <span class="progress-score" id="progressScore">0 / 19 correct</span>
+  </div>
+</nav>
+
+<main class="main" id="app"></main>
+
+<script>
+const PARTS = [
+  {
+    id: 'mcq', icon: '🎧', tag: 'Part 1 of 4', name: 'Listening comprehension',
+    desc: 'Mai calls Sam on her way home from work. Choose the best answer for each question.',
+    type: 'mcq',
+    questions: [
+      { q: 'Why is Mai going to be late home?', opts: ['She missed the bus','She missed the train','There was a traffic jam','She had to work overtime'], ans: 1 },
+      { q: 'Where is Mai when she calls Sam?', opts: ['On the train','At the office','At St Leonards Station','At the shops'], ans: 2 },
+      { q: 'Who picks up the kids from school?', opts: ['Mai (the wife)','Sam (the husband)','A neighbour','The kids walk home'], ans: 1 },
+      { q: 'What did Sam do during the day?', opts: ['He went to the gym and cooked dinner','He worked, had a nap, and did household chores','He picked up the kids and did the laundry','He went shopping and cooked dinner'], ans: 1 },
+      { q: 'What is Sam cooking for dinner?', opts: ['Pizza in the oven','Pasta on the stove','Sausages on the barbecue (snags on the barbie)','Chicken in the air fryer'], ans: 2 },
+      { q: 'What time does Mai think she will get home?', opts: ['Around 5:30','Around 6:00','Around 6:30','Around 7:00'], ans: 2 },
+    ]
+  },
+  {
+    id: 'fill', icon: '✏️', tag: 'Part 2 of 4', name: 'Vocabulary in context',
+    desc: 'Complete each sentence with the correct expression. Type your answer and press Check.',
+    type: 'fill',
+    questions: [
+      { q: 'A: Can you carry these bags for me?   B: Sure, _______________. I\'m happy to help!', ans: 'no worries', hint: 'A very Australian way to say "yes" or "that\'s OK"' },
+      { q: '_______________ you lock the door before you leave the house.', ans: 'make sure', hint: 'Check that something is correct or true' },
+      { q: 'I always _______________ after a big lunch. I need a coffee!', ans: 'get sleepy', hint: 'Start to feel tired' },
+      { q: 'The baby is _______________. Please be quiet!', ans: 'having a nap', hint: 'Sleeping for a short time during the day (also: taking a nap)' },
+      { q: 'I need clean clothes for tomorrow, so I have to _______________ tonight.', ans: 'do the laundry', hint: 'Wash the clothes' },
+      { q: 'You cooked dinner, so I\'ll _______________ to say thank you.', ans: 'do the dishes', hint: 'Wash the plates, cups and pots' },
+      { q: 'A: Will it be sunny tomorrow?   B: _______________ — I want to go to the beach!', ans: 'i hope so', hint: 'Saying you want something to happen' },
+      { q: 'I _______________ to see my family again. I haven\'t seen them for months.', ans: "can't wait", hint: 'Feel very excited about something happening soon' },
+    ]
+  },
+  {
+    id: 'drag', icon: '🔀', tag: 'Part 3 of 4', name: 'To or for?',
+    desc: 'Drag the correct word into each gap. Use the word bank below.',
+    type: 'drag',
+    sentences: [
+      { before: '1. I got home in time', after: 'dinner.', ans: 'for' },
+      { before: '2. We got back in time', after: 'watch the news.', ans: 'to' },
+      { before: "3. She can't wait", after: 'her birthday party.', ans: 'for' },
+      { before: "4. He can't wait", after: 'open his presents.', ans: 'to' },
+      { before: '5. They didn\'t get to the station in time', after: 'catch the train.', ans: 'to' },
+    ]
+  },
+  {
+    id: 'match', icon: '🔗', tag: 'Part 4 of 4', name: 'Match the conversation',
+    desc: 'Click a sentence in Column A, then click the best response in Column B to make a pair.',
+    type: 'match',
+    pairs: [
+      { a: "I'm getting really sleepy.", b: "Why don't you have a nap?" },
+      { a: 'Can you help me with my homework?', b: "No worries. I'm happy to help." },
+      { a: 'Sorry I got back so late.', b: 'I know, there was a lot of traffic.' },
+      { a: 'Is it going to rain today?', b: "I hope not. We're going to the beach." },
+      { a: 'Does he like his new job?', b: "I don't know. I hope so." },
+      { a: "What time do you think you'll get home?", b: 'Probably around six.' },
+    ]
+  }
+];
+
+const TOTAL_QUESTIONS = 6 + 8 + 5 + 6;
+let currentPart = 0;
+let partScores = [];
+let runningScore = 0;
+
+function updateProgress() {
+  const pct = currentPart >= PARTS.length ? 100 : (currentPart / PARTS.length) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent =
+    currentPart < PARTS.length ? `Part ${currentPart + 1} of ${PARTS.length}` : 'Results';
+  document.getElementById('progressScore').textContent = `${runningScore} / ${TOTAL_QUESTIONS} correct`;
+}
+
+function render() {
+  updateProgress();
+  const app = document.getElementById('app');
+  app.innerHTML = '';
+  if (currentPart >= PARTS.length) { renderResults(app); return; }
+  const part = PARTS[currentPart];
+  const wrap = document.createElement('div');
+  wrap.className = 'fade-in';
+
+  const hdr = document.createElement('div');
+  hdr.className = 'part-header';
+  hdr.innerHTML = `
+    <div class="part-tag"><span class="part-icon">${part.icon}</span>${part.tag}</div>
+    <h2 class="part-name">${part.name}</h2>
+    <p class="part-desc">${part.desc}</p>`;
+  wrap.appendChild(hdr);
+
+  if (part.type === 'mcq') buildMCQ(wrap, part);
+  else if (part.type === 'fill') buildFill(wrap, part);
+  else if (part.type === 'drag') buildDrag(wrap, part);
+  else if (part.type === 'match') buildMatch(wrap, part);
+
+  app.appendChild(wrap);
+}
+
+function nextBtn(onClick) {
+  const bar = document.createElement('div'); bar.className = 'nav-bar';
+  const btn = document.createElement('button'); btn.className = 'next-btn';
+  btn.innerHTML = 'Continue <svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  btn.onclick = onClick;
+  bar.appendChild(btn); return bar;
+}
+
+/* MCQ */
+function buildMCQ(wrap, part) {
+  let scores = new Array(part.questions.length).fill(0);
+  let answered = new Array(part.questions.length).fill(false);
+
+  part.questions.forEach((q, qi) => {
+    const card = document.createElement('div'); card.className = 'card';
+    card.innerHTML = `<p class="card-num">Question ${qi+1} of ${part.questions.length}</p><p class="card-q">${q.q}</p>`;
+    const grid = document.createElement('div'); grid.className = 'options';
+    const fb = document.createElement('div'); fb.className = 'feedback';
+
+    q.opts.forEach((opt, oi) => {
+      const btn = document.createElement('button'); btn.className = 'opt-btn'; btn.textContent = opt;
+      btn.onclick = () => {
+        if (answered[qi]) return;
+        answered[qi] = true;
+        const ok = oi === q.ans;
+        scores[qi] = ok ? 1 : 0;
+        grid.querySelectorAll('.opt-btn').forEach((b, bi) => {
+          b.disabled = true;
+          if (bi === q.ans && !ok) b.classList.add('reveal');
+        });
+        btn.classList.add(ok ? 'correct' : 'incorrect');
+        fb.textContent = ok ? 'Correct! Well done.' : `Not quite. The correct answer is: ${q.opts[q.ans]}`;
+        fb.className = `feedback show ${ok ? 'ok' : 'bad'}`;
+      };
+      grid.appendChild(btn);
+    });
+    card.appendChild(grid);
+    card.appendChild(fb);
+    wrap.appendChild(card);
+  });
+
+  wrap.appendChild(nextBtn(() => {
+    const s = scores.reduce((a,b)=>a+b,0);
+    partScores[currentPart] = { score: s, total: part.questions.length };
+    runningScore += s; currentPart++; render();
+  }));
+}
+
+/* FILL */
+function buildFill(wrap, part) {
+  let scores = new Array(part.questions.length).fill(0);
+  let checked = new Array(part.questions.length).fill(false);
+
+  part.questions.forEach((q, qi) => {
+    const card = document.createElement('div'); card.className = 'card';
+    card.innerHTML = `<p class="card-num">Question ${qi+1} of ${part.questions.length}</p><p class="card-q">${q.q}</p>`;
+    const row = document.createElement('div'); row.className = 'fill-row';
+    const input = document.createElement('input'); input.type='text'; input.className='fill-input'; input.placeholder='Type your answer…';
+    const btn = document.createElement('button'); btn.className='check-btn'; btn.textContent='Check';
+    const fb = document.createElement('div'); fb.className='feedback';
+    const hint = document.createElement('div'); hint.className='hint-box';
+
+    const doCheck = () => {
+      if (checked[qi]) return;
+      checked[qi] = true;
+      input.disabled = true; btn.disabled = true;
+      const raw = input.value.trim().toLowerCase().replace(/[''`]/g,"'");
+      const correct = q.ans.toLowerCase();
+      const ok = raw === correct || raw.replace(/[^a-z ]/g,'') === correct.replace(/[^a-z ]/g,'');
+      scores[qi] = ok ? 1 : 0;
+      input.classList.add(ok ? 'ok' : 'bad');
+      fb.textContent = ok ? 'Correct! Great work.' : `The answer is: "${q.ans}"`;
+      fb.className = `feedback show ${ok ? 'ok' : 'bad'}`;
+      hint.innerHTML = `<strong>Meaning:</strong> ${q.hint}`;
+      hint.className = 'hint-box show';
+    };
+    btn.onclick = doCheck;
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') doCheck(); });
+    row.appendChild(input); row.appendChild(btn);
+    card.appendChild(row); card.appendChild(fb); card.appendChild(hint);
+    wrap.appendChild(card);
+  });
+
+  wrap.appendChild(nextBtn(() => {
+    const s = scores.reduce((a,b)=>a+b,0);
+    partScores[currentPart] = { score: s, total: part.questions.length };
+    runningScore += s; currentPart++; render();
+  }));
+}
+
+/* DRAG DROP */
+function buildDrag(wrap, part) {
+  let dragWord = null;
+  let slotValues = new Array(part.sentences.length).fill(null);
+  let chipUsed = {};
+  let locked = false;
+  let score = 0;
+
+  const bankDiv = document.createElement('div'); bankDiv.className = 'word-bank';
+  const bankLbl = document.createElement('div'); bankLbl.className = 'word-bank-label'; bankLbl.textContent = 'Word bank — drag into the gap';
+  bankDiv.appendChild(bankLbl);
+
+  const makeChip = (word, id) => {
+    const chip = document.createElement('div');
+    chip.className = 'drag-chip'; chip.textContent = word; chip.id = 'chip-'+id;
+    chip.draggable = true;
+    chip.addEventListener('dragstart', e => { dragWord = { word, chipId: id }; chip.classList.add('dragging'); });
+    chip.addEventListener('dragend', () => chip.classList.remove('dragging'));
+    chip.addEventListener('touchstart', e => { dragWord = { word, chipId: id }; }, { passive: true });
+    return chip;
+  };
+
+  ['to','to','to','for','for','for'].forEach((w,i) => bankDiv.appendChild(makeChip(w, i)));
+  wrap.appendChild(bankDiv);
+
+  const sentBox = document.createElement('div');
+  sentBox.className = 'card';
+  const slots = [];
+
+  part.sentences.forEach((s, si) => {
+    const line = document.createElement('div'); line.className = 'dd-sentence';
+    const slot = document.createElement('span'); slot.className = 'drop-slot'; slot.dataset.si = si; slot.textContent = '?';
+    slots.push(slot);
+
+    slot.addEventListener('dragover', e => { e.preventDefault(); slot.classList.add('over'); });
+    slot.addEventListener('dragleave', () => slot.classList.remove('over'));
+    slot.addEventListener('drop', e => {
+      e.preventDefault(); slot.classList.remove('over');
+      if (locked || !dragWord) return;
+      if (slotValues[si] !== null) {
+        const prev = slotValues[si];
+        const prevChip = document.getElementById('chip-' + chipUsed[si]);
+        if (prevChip) prevChip.classList.remove('used');
+        delete chipUsed[si];
+      }
+      slotValues[si] = dragWord.word;
+      chipUsed[si] = dragWord.chipId;
+      const chip = document.getElementById('chip-' + dragWord.chipId);
+      if (chip) chip.classList.add('used');
+      slot.textContent = dragWord.word;
+      slot.className = 'drop-slot filled';
+      dragWord = null;
+    });
+    slot.addEventListener('click', () => {
+      if (locked || slotValues[si] === null) return;
+      const prevChip = document.getElementById('chip-' + chipUsed[si]);
+      if (prevChip) prevChip.classList.remove('used');
+      slotValues[si] = null; delete chipUsed[si];
+      slot.textContent = '?'; slot.className = 'drop-slot';
+    });
+
+    line.appendChild(document.createTextNode(s.before + ' '));
+    line.appendChild(slot);
+    line.appendChild(document.createTextNode(' ' + s.after));
+    sentBox.appendChild(line);
+  });
+
+  const checkBtn = document.createElement('button'); checkBtn.className='dd-check-btn'; checkBtn.textContent='Check all answers';
+  checkBtn.onclick = () => {
+    if (locked) return; locked = true; checkBtn.disabled = true; score = 0;
+    slots.forEach((slot, si) => {
+      const ok = slotValues[si] === part.sentences[si].ans;
+      if (ok) score++;
+      slot.className = `drop-slot ${ok ? 'correct-slot' : 'wrong-slot'}`;
+      if (!ok) { slot.textContent = `${slotValues[si] || '?'} → ${part.sentences[si].ans}`; }
+    });
+    const akBox = document.createElement('div'); akBox.className = 'ak-box';
+    akBox.innerHTML = '<strong>Answer key</strong>1. for &nbsp;|&nbsp; 2. to &nbsp;|&nbsp; 3. for &nbsp;|&nbsp; 4. to &nbsp;|&nbsp; 5. to';
+    sentBox.appendChild(akBox);
+  };
+
+  sentBox.appendChild(checkBtn);
+  wrap.appendChild(sentBox);
+
+  wrap.appendChild(nextBtn(() => {
+    partScores[currentPart] = { score, total: part.sentences.length };
+    runningScore += score; currentPart++; render();
+  }));
+}
+
+/* MATCH */
+function buildMatch(wrap, part) {
+  let selectedA = null;
+  let matchedA = new Set(); let matchedB = new Set();
+  let score = 0;
+  const aEls = []; const bEls = [];
+  const shuffledB = [...part.pairs].sort(() => Math.random() - 0.5);
+
+  const grid = document.createElement('div'); grid.className = 'match-grid';
+  const colA = document.createElement('div'); const colB = document.createElement('div');
+  colA.innerHTML = '<div class="match-col-label">Column A — Say this</div>';
+  colB.innerHTML = '<div class="match-col-label">Column B — Respond with this</div>';
+
+  part.pairs.forEach((pair, ai) => {
+    const el = document.createElement('div'); el.className = 'match-item'; el.textContent = pair.a;
+    el.onclick = () => {
+      if (matchedA.has(ai)) return;
+      aEls.forEach(e => { if (!matchedA.has(parseInt(e.dataset.ai))) e.classList.remove('selected-a'); });
+      el.classList.add('selected-a'); selectedA = ai;
+    };
+    el.dataset.ai = ai;
+    colA.appendChild(el); aEls.push(el);
+  });
+
+  shuffledB.forEach((pair, bi) => {
+    const el = document.createElement('div'); el.className = 'match-item'; el.textContent = pair.b;
+    el.onclick = () => {
+      if (selectedA === null || matchedB.has(bi)) return;
+      if (matchedA.has(selectedA)) return;
+      const correctB = part.pairs[selectedA].b;
+      const ok = pair.b === correctB;
+      if (ok) score++;
+      matchedA.add(selectedA); matchedB.add(bi);
+      aEls[selectedA].classList.remove('selected-a');
+      aEls[selectedA].classList.add(ok ? 'match-ok' : 'match-bad');
+      aEls[selectedA].setAttribute('data-locked','1');
+      el.classList.add(ok ? 'match-ok' : 'match-bad');
+      el.setAttribute('data-locked','1');
+      if (!ok) {
+        const tip = document.createElement('div'); tip.style.cssText='font-size:11px;margin-top:4px;opacity:0.8;';
+        tip.textContent = `Correct: "${correctB}"`;
+        aEls[selectedA].appendChild(tip);
+      }
+      selectedA = null;
+    };
+    colB.appendChild(el); bEls.push(el);
+  });
+
+  const hint = document.createElement('div'); hint.className='match-hint show';
+  hint.innerHTML = '<strong>Tip:</strong> Click a sentence in Column A to select it (it will highlight), then click the matching response in Column B.';
+
+  grid.appendChild(colA); grid.appendChild(colB);
+  wrap.appendChild(grid); wrap.appendChild(hint);
+
+  wrap.appendChild(nextBtn(() => {
+    partScores[currentPart] = { score, total: part.pairs.length };
+    runningScore += score; currentPart++; render();
+  }));
+}
+
+/* RESULTS */
+function renderResults(app) {
+  const total = TOTAL_QUESTIONS;
+  const got = partScores.reduce((a,p)=>a+(p?p.score:0),0);
+  const pct = Math.round((got/total)*100);
+
+  let title, msg, bannerClass;
+  if (pct >= 90) { title='Outstanding!'; msg='Excellent work — your vocabulary and comprehension are very strong. You really know this material!'; bannerClass='great'; }
+  else if (pct >= 75) { title='Well done!'; msg='Great result! You have a solid understanding of the expressions and content. Review any mistakes and you will be even stronger next time.'; bannerClass='great'; }
+  else if (pct >= 55) { title='Good effort!'; msg='You are making solid progress. Take another look at the expressions you found tricky and try again — you are closer than you think!'; bannerClass='good'; }
+  else { title='Keep going!'; msg='Every attempt is a step forward. Read through the vocabulary again and try once more. You will improve with practice — believe in yourself!'; bannerClass='keep-going'; }
+
+  const partLabels = ['Listening comprehension','Vocabulary in context','To or for?','Match the conversation'];
+  const partIcons = ['🎧','✏️','🔀','🔗'];
+
+  const circumference = 2 * Math.PI * 50;
+  const offset = circumference - (pct / 100) * circumference;
+
+  const container = document.createElement('div'); container.className='fade-in';
+
+  container.innerHTML = `
+    <div class="results-hero">
+      <div class="score-ring">
+        <svg width="120" height="120" viewBox="0 0 120 120">
+          <circle class="score-ring-track" cx="60" cy="60" r="50"/>
+          <circle class="score-ring-fill" id="ringFill" cx="60" cy="60" r="50"
+            stroke-dasharray="${circumference}"
+            stroke-dashoffset="${circumference}"/>
+        </svg>
+        <div class="score-label-inner">
+          <span class="score-pct">${pct}%</span>
+          <span class="score-frac">${got}/${total}</span>
+        </div>
+      </div>
+      <h2 class="result-title">${title}</h2>
+      <p class="result-msg">${msg}</p>
+    </div>
+
+    <div class="encourage-banner ${bannerClass}">
+      ${pct >= 75
+        ? '⭐ You showed a strong grasp of everyday Australian English expressions. Keep practising speaking and listening and your confidence will grow even more!'
+        : pct >= 55
+        ? '💪 You are building a strong vocabulary foundation. Focus on the expressions you missed and try the activity again — repetition is the key to remembering new words!'
+        : '🌱 Learning a new language takes time and courage. Re-read the dialogue between Mai and Sam, look at the vocabulary list, and come back to try again. You can do this!'}
+    </div>
+
+    <div class="breakdown-grid">
+      ${partScores.map((p,i)=>`
+        <div class="breakdown-card pop-in" style="animation-delay:${i*0.08}s">
+          <div class="breakdown-icon">${partIcons[i]}</div>
+          <div class="breakdown-part">${partLabels[i]}</div>
+          <div class="breakdown-score ${p.score===p.total?'full':p.score>=p.total/2?'part':'low'}">${p.score}/${p.total}</div>
+        </div>`).join('')}
+    </div>
+
+    <div class="result-ak">
+      <h3 class="result-ak-title">Full answer key</h3>
+      ${[
+        { title: 'Part 1 — Listening comprehension', score: partScores[0], answers: [
+          'She missed the train (at St Leonards Station)',
+          'St Leonards Station',
+          'Sam (the husband)',
+          'He worked on the computer, had a nap, did the laundry and the dishes',
+          'Sausages on the barbecue ("snags on the barbie")',
+          'Around 6:30'
+        ]},
+        { title: 'Part 2 — Vocabulary in context', score: partScores[1], answers: [
+          'no worries',
+          'Make sure',
+          'get sleepy',
+          'having a nap',
+          'do the laundry',
+          'do the dishes',
+          'I hope so',
+          "can't wait"
+        ]},
+        { title: 'Part 3 — To or for?', score: partScores[2], answers: ['for','to','for','to','to']},
+        { title: 'Part 4 — Match the conversation', score: partScores[3], answers: [
+          "I'm getting really sleepy → Why don't you have a nap?",
+          "Can you help me with my homework? → No worries. I'm happy to help.",
+          "Sorry I got back so late. → I know, there was a lot of traffic.",
+          "Is it going to rain today? → I hope not. We're going to the beach.",
+          "Does he like his new job? → I don't know. I hope so.",
+          "What time do you think you'll get home? → Probably around six."
+        ]}
+      ].map((sec, si) => `
+        <div class="ak-section">
+          <div class="ak-header" onclick="toggleAK(this)">
+            <div class="ak-header-left">
+              <div class="ak-dot ${sec.score.score===sec.score.total?'ok':'partial'}"></div>
+              <span class="ak-section-title">${sec.title}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="ak-score-badge ${sec.score.score===sec.score.total?'ok':'partial'}">${sec.score.score}/${sec.score.total}</span>
+              <span class="ak-chevron">▼</span>
+            </div>
+          </div>
+          <div class="ak-body">
+            ${sec.answers.map((a,ai)=>`<div class="ak-answer"><span class="ak-answer-num">${ai+1}.</span><span class="ak-answer-text">${a}</span></div>`).join('')}
+          </div>
+        </div>`).join('')}
+    </div>
+
+    <div style="text-align:center;padding:1rem 0 2rem;">
+      <button class="redo-btn" onclick="restart()">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M4 10a6 6 0 1 0 1.5-3.9L4 4m0 6H1m3-6v3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Try the activity again
+      </button>
+    </div>
+  `;
+
+  app.appendChild(container);
+
+  setTimeout(() => {
+    const ring = document.getElementById('ringFill');
+    if (ring) ring.style.strokeDashoffset = offset;
+  }, 200);
+}
+
+function toggleAK(header) {
+  const body = header.nextElementSibling;
+  const chevron = header.querySelector('.ak-chevron');
+  body.classList.toggle('open');
+  chevron.classList.toggle('open');
+}
+
+function restart() {
+  currentPart = 0; partScores = []; runningScore = 0;
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
